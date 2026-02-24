@@ -25,7 +25,7 @@ const Stylist = () => {
   const chatContainerRef = useRef(null);
 
   // Backend API URL
-  const BACKEND_URL = 'http://localhost:5000';
+  const BACKEND_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
   const features = [
     { 

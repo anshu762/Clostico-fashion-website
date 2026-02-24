@@ -20,6 +20,9 @@ const AIVirtualTryOnPage = () => {
   const personInputRef = useRef(null);
   const garmentInputRef = useRef(null);
 
+  const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+
+
   // Handle image selection
   const handleImageSelect = (e, type) => {
     const file = e.target.files[0];
@@ -65,7 +68,7 @@ const AIVirtualTryOnPage = () => {
 
       const token = await getToken(); // ✅ FIXED: Correct way to get token
       const response = await axios.post(
-        'http://localhost:5000/api/tryon/generate',
+        `${API_BASE}/api/tryon/generate`,
         formData,
         {
           headers: {
@@ -100,7 +103,7 @@ const AIVirtualTryOnPage = () => {
     try {
       const token = await getToken(); // ✅ FIXED
       const response = await axios.get(
-        'http://localhost:5000/api/tryon/history',
+        `${API_BASE}/api/tryon/history`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
